@@ -1,0 +1,18 @@
+Option Explicit
+
+Private Sub Worksheet_SelectionChange(ByVal Target As Range)
+    Dim plaka As String
+
+    On Error GoTo Hata
+    If Target.CountLarge > 1 Then Exit Sub
+    If Target.Column <> 1 Then Exit Sub
+    If Target.Row < 6 Then Exit Sub
+
+    plaka = PlakaTemizle(CStr(Target.Value))
+    If plaka = "" Then Exit Sub
+
+    BakimGecmisiDoldur Me, plaka
+    Exit Sub
+Hata:
+    MsgBox "Bakim gecmisi gosterilemedi: " & Err.Description, vbExclamation, "Bakim Takip"
+End Sub
