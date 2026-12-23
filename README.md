@@ -37,5 +37,6 @@ Masaüstü Excel için araç bakım takip uygulaması. Plakaya tıklandığında
 
 - VBA yalnızca masaüstü Excel’de çalışır; Excel web veya mobil sürümünde çalışmaz.
 - Dosyayı açarken makro izni gerekebilir.
+- `Araçlar` sayfası 2., `BakımKayıtları` sayfası 3. sırada olmalıdır; sayfa sıralamasını değiştirmeyin.
 - Bu repository hazır derlenmiş `.xlsm` içermez. Yukarıdaki içe aktarma adımlarıyla `.xlsm` oluşturulur.
 - Çalışma kitabı iskeletini yeniden üretmek için `python3 tools/build_workbook.py` komutunu çalıştırabilirsiniz.
