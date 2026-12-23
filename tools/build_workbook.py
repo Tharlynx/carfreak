@@ -79,20 +79,20 @@ def dashboard_sheet():
         inline_cell("G5", "NASIL KULLANILIR?", 7),
     ]
     notes = {
-        6: "1. Araçlar sayfasında yeni araç ekleyin.",
-        7: "2. BakımKayıtları sayfasında bakım girin.",
+        6: "1. Araclar sayfasında yeni araç ekleyin.",
+        7: "2. BakimKayitlari sayfasında bakım girin.",
         8: "3. Soldaki plakaya tıklayın.",
     }
     for number in range(6, 206):
         source = number - 4
         cells = [
-            formula_cell(f"A{number}", f"IF('Araçlar'!A{source}=\"\",\"\",'Araçlar'!A{source})", 8),
-            formula_cell(f"B{number}", f"IF('Araçlar'!B{source}=\"\",\"\",'Araçlar'!B{source})", 4),
-            formula_cell(f"C{number}", f"IF('Araçlar'!C{source}=\"\",\"\",'Araçlar'!C{source})", 4),
-            formula_cell(f"D{number}", f"IF('Araçlar'!D{source}=\"\",\"\",'Araçlar'!D{source})", 10),
+            formula_cell(f"A{number}", f"IF('Araclar'!A{source}=\"\",\"\",'Araclar'!A{source})", 8),
+            formula_cell(f"B{number}", f"IF('Araclar'!B{source}=\"\",\"\",'Araclar'!B{source})", 4),
+            formula_cell(f"C{number}", f"IF('Araclar'!C{source}=\"\",\"\",'Araclar'!C{source})", 4),
+            formula_cell(f"D{number}", f"IF('Araclar'!D{source}=\"\",\"\",'Araclar'!D{source})", 10),
             formula_cell(
                 f"E{number}",
-                f"IF(A{number}=\"\",\"\",COUNTIF('BakımKayıtları'!$B$2:$B$1000,A{number}))",
+                f"IF(A{number}=\"\",\"\",COUNTIF('BakimKayitlari'!$B$2:$B$1000,A{number}))",
                 10,
             ),
         ]
@@ -238,7 +238,7 @@ STYLES_XML = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
 
 def workbook_xml():
-    sheets = [("CarFreak", 1, "rId1"), ("Araçlar", 2, "rId2"), ("BakımKayıtları", 3, "rId3")]
+    sheets = [("CarFreak", 1, "rId1"), ("Araclar", 2, "rId2"), ("BakimKayitlari", 3, "rId3")]
     sheet_items = "".join(
         f'<sheet name="{escape(name)}" sheetId="{sheet_id}" r:id="{rel_id}"/>'
         for name, sheet_id, rel_id in sheets

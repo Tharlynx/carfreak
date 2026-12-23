@@ -28,8 +28,8 @@ Masaüstü Excel için araç bakım takip uygulaması. Plakaya tıklandığında
 
 ## Kullanım
 
-- **Araçlar** sayfasında plaka, marka, model, yıl ve aktif durumu girin.
-- **BakımKayıtları** sayfasında tarih, plaka, bakım türü, açıklama, kilometre, maliyet ve servis bilgilerini girin.
+- **Araclar** sayfasında plaka, marka, model, yıl ve aktif durumu girin.
+- **BakimKayitlari** sayfasında tarih, plaka, bakım türü, açıklama, kilometre, maliyet ve servis bilgilerini girin.
 - **CarFreak** sayfasında plakaya tıklayın. Geçmiş sağ panelde en yeni kayıt ilk olacak şekilde açılır.
 - Alternatif olarak **Alt+F8 > YeniAracEkle** veya **Alt+F8 > YeniBakimKaydet** makrolarını çalıştırabilirsiniz.
 
@@ -37,6 +37,6 @@ Masaüstü Excel için araç bakım takip uygulaması. Plakaya tıklandığında
 
 - VBA yalnızca masaüstü Excel’de çalışır; Excel web veya mobil sürümünde çalışmaz.
 - Dosyayı açarken makro izni gerekebilir.
-- `Araçlar` sayfası 2., `BakımKayıtları` sayfası 3. sırada olmalıdır; sayfa sıralamasını değiştirmeyin.
+- Sayfa adlarını değiştirmeyin: `Araclar` ve `BakimKayitlari`.
 - Bu repository hazır derlenmiş `.xlsm` içermez. Yukarıdaki içe aktarma adımlarıyla `.xlsm` oluşturulur.
 - Çalışma kitabı iskeletini yeniden üretmek için `python3 tools/build_workbook.py` komutunu çalıştırabilirsiniz.

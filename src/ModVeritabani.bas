@@ -1,8 +1,8 @@
 Attribute VB_Name = "ModVeritabani"
 Option Explicit
 
-Private Const SAYFA_ARACLAR_INDEKS As Long = 2
-Private Const SAYFA_BAKIM_INDEKS As Long = 3
+Public Const SAYFA_ARACLAR As String = "Araclar"
+Public Const SAYFA_BAKIM As String = "BakimKayitlari"
 
 Public Function PlakaTemizle(ByVal plaka As String) As String
     PlakaTemizle = UCase$(Trim$(plaka))
@@ -21,7 +21,7 @@ Public Function AracVarMi(ByVal plaka As String) As Boolean
     aranienPlaka = PlakaTemizle(plaka)
     If aranienPlaka = "" Then Exit Function
 
-    Set ws = ThisWorkbook.Worksheets(SAYFA_ARACLAR_INDEKS)
+    Set ws = ThisWorkbook.Worksheets(SAYFA_ARACLAR)
     For i = 2 To SonSatir(ws, "A")
         If PlakaTemizle(CStr(ws.Cells(i, "A").Value)) = aranienPlaka Then
             AracVarMi = True
@@ -45,7 +45,7 @@ Public Function AracEkle(ByVal plaka As String, ByVal marka As String, ByVal mod
         If yilSayi < 1900 Or yilSayi > 2100 Then Err.Raise vbObjectError + 1003, "CarFreak", "Yıl 1900 ile 2100 arasında olmalı."
     End If
 
-    Set ws = ThisWorkbook.Worksheets(SAYFA_ARACLAR_INDEKS)
+    Set ws = ThisWorkbook.Worksheets(SAYFA_ARACLAR)
     satir = SonSatir(ws, "A") + 1
     ws.Cells(satir, "A").Value = plaka
     ws.Cells(satir, "B").Value = Trim$(marka)
@@ -75,7 +75,7 @@ Public Function BakimEkle(ByVal tarih As String, ByVal plaka As String, ByVal ba
         If Not IsNumeric(maliyet) Then Err.Raise vbObjectError + 1015, "CarFreak", "Maliyet sayısal olmalı."
     End If
 
-    Set ws = ThisWorkbook.Worksheets(SAYFA_BAKIM_INDEKS)
+    Set ws = ThisWorkbook.Worksheets(SAYFA_BAKIM)
     satir = SonSatir(ws, "A") + 1
     ws.Cells(satir, "A").Value = CDate(tarih)
     ws.Cells(satir, "A").NumberFormat = "dd.mm.yyyy"
@@ -100,7 +100,7 @@ Public Sub BakimGecmisiDoldur(ByVal wsAs As Worksheet, ByVal plaka As String)
     plaka = PlakaTemizle(plaka)
     If plaka = "" Then Exit Sub
 
-    Set wsKayit = ThisWorkbook.Worksheets(SAYFA_BAKIM_INDEKS)
+    Set wsKayit = ThisWorkbook.Worksheets(SAYFA_BAKIM)
     wsAs.Range("I10").Value = plaka
     wsAs.Range("G13:L212").ClearContents
     satir = 13
