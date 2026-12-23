@@ -1,8 +1,8 @@
 Attribute VB_Name = "ModVeritabani"
 Option Explicit
 
-Public Const SAYFA_ARACLAR As String = "Araclar"
-Public Const SAYFA_BAKIM As String = "BakimKayitlari"
+Private Const SAYFA_ARACLAR_INDEKS As Long = 2
+Private Const SAYFA_BAKIM_INDEKS As Long = 3
 
 Public Function PlakaTemizle(ByVal plaka As String) As String
     PlakaTemizle = UCase$(Trim$(plaka))
@@ -21,7 +21,7 @@ Public Function AracVarMi(ByVal plaka As String) As Boolean
     aranienPlaka = PlakaTemizle(plaka)
     If aranienPlaka = "" Then Exit Function
 
-    Set ws = ThisWorkbook.Worksheets(SAYFA_ARACLAR)
+    Set ws = ThisWorkbook.Worksheets(SAYFA_ARACLAR_INDEKS)
     For i = 2 To SonSatir(ws, "A")
         If PlakaTemizle(CStr(ws.Cells(i, "A").Value)) = aranienPlaka Then
             AracVarMi = True
@@ -36,16 +36,16 @@ Public Function AracEkle(ByVal plaka As String, ByVal marka As String, ByVal mod
     Dim yilSayi As Integer
 
     plaka = PlakaTemizle(plaka)
-    If plaka = "" Then Err.Raise vbObjectError + 1000, "CarFreak", "Plaka boş olamaz."
-    If AracVarMi(plaka) Then Err.Raise vbObjectError + 1001, "CarFreak", "Bu plakada kayıtlı bir araç var."
+    If plaka = "" Then Err.Raise vbObjectError + 1000, "Bakim Takip", "Plaka bos olamaz."
+    If AracVarMi(plaka) Then Err.Raise vbObjectError + 1001, "Bakim Takip", "Bu plakada kayitli bir arac var."
 
     If Trim$(yil) <> "" Then
-        If Not IsNumeric(yil) Then Err.Raise vbObjectError + 1002, "CarFreak", "Yıl sayısal olmalı."
+        If Not IsNumeric(yil) Then Err.Raise vbObjectError + 1002, "Bakim Takip", "Yil sayisal olmali."
         yilSayi = CInt(yil)
-        If yilSayi < 1900 Or yilSayi > 2100 Then Err.Raise vbObjectError + 1003, "CarFreak", "Yıl 1900 ile 2100 arasında olmalı."
+        If yilSayi < 1900 Or yilSayi > 2100 Then Err.Raise vbObjectError + 1003, "Bakim Takip", "Yil 1900 ile 2100 arasinda olmali."
     End If
 
-    Set ws = ThisWorkbook.Worksheets(SAYFA_ARACLAR)
+    Set ws = ThisWorkbook.Worksheets(SAYFA_ARACLAR_INDEKS)
     satir = SonSatir(ws, "A") + 1
     ws.Cells(satir, "A").Value = plaka
     ws.Cells(satir, "B").Value = Trim$(marka)
@@ -64,18 +64,18 @@ Public Function BakimEkle(ByVal tarih As String, ByVal plaka As String, ByVal ba
     Dim satir As Long
 
     plaka = PlakaTemizle(plaka)
-    If plaka = "" Then Err.Raise vbObjectError + 1010, "CarFreak", "Plaka boş olamaz."
-    If Not AracVarMi(plaka) Then Err.Raise vbObjectError + 1011, "CarFreak", "Bu plakada kayıtlı araç yok. Önce aracı ekleyin."
-    If Not IsDate(tarih) Then Err.Raise vbObjectError + 1012, "CarFreak", "Tarih geçerli değil. Örnek: 31.12.2025"
-    If Trim$(bakimTuru) = "" Then Err.Raise vbObjectError + 1013, "CarFreak", "Bakım türü boş olamaz."
+    If plaka = "" Then Err.Raise vbObjectError + 1010, "Bakim Takip", "Plaka bos olamaz."
+    If Not AracVarMi(plaka) Then Err.Raise vbObjectError + 1011, "Bakim Takip", "Bu plakada kayitli arac yok. Once araci ekleyin."
+    If Not IsDate(tarih) Then Err.Raise vbObjectError + 1012, "Bakim Takip", "Tarih gecerli degil. Ornek: 31.12.2025"
+    If Trim$(bakimTuru) = "" Then Err.Raise vbObjectError + 1013, "Bakim Takip", "Bakim turu bos olamaz."
     If Trim$(kilometre) <> "" Then
-        If Not IsNumeric(kilometre) Then Err.Raise vbObjectError + 1014, "CarFreak", "Kilometre sayısal olmalı."
+        If Not IsNumeric(kilometre) Then Err.Raise vbObjectError + 1014, "Bakim Takip", "Kilometre sayisal olmali."
     End If
     If Trim$(maliyet) <> "" Then
-        If Not IsNumeric(maliyet) Then Err.Raise vbObjectError + 1015, "CarFreak", "Maliyet sayısal olmalı."
+        If Not IsNumeric(maliyet) Then Err.Raise vbObjectError + 1015, "Bakim Takip", "Maliyet sayisal olmali."
     End If
 
-    Set ws = ThisWorkbook.Worksheets(SAYFA_BAKIM)
+    Set ws = ThisWorkbook.Worksheets(SAYFA_BAKIM_INDEKS)
     satir = SonSatir(ws, "A") + 1
     ws.Cells(satir, "A").Value = CDate(tarih)
     ws.Cells(satir, "A").NumberFormat = "dd.mm.yyyy"
@@ -100,7 +100,7 @@ Public Sub BakimGecmisiDoldur(ByVal wsAs As Worksheet, ByVal plaka As String)
     plaka = PlakaTemizle(plaka)
     If plaka = "" Then Exit Sub
 
-    Set wsKayit = ThisWorkbook.Worksheets(SAYFA_BAKIM)
+    Set wsKayit = ThisWorkbook.Worksheets(SAYFA_BAKIM_INDEKS)
     wsAs.Range("I10").Value = plaka
     wsAs.Range("G13:L212").ClearContents
     satir = 13
@@ -123,6 +123,6 @@ Public Sub BakimGecmisiDoldur(ByVal wsAs As Worksheet, ByVal plaka As String)
     Next i
 
     If bulunan = 0 Then
-        wsAs.Range("G13").Value = "Bu araca ait bakım kaydı bulunmuyor."
+        wsAs.Range("G13").Value = "Bu araca ait bakim kaydi bulunmuyor."
     End If
 End Sub

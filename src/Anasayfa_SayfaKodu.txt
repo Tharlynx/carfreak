@@ -14,5 +14,5 @@ Private Sub Worksheet_SelectionChange(ByVal Target As Range)
     BakimGecmisiDoldur Me, plaka
     Exit Sub
 Hata:
-    MsgBox "Bakım geçmişi gösterilemedi: " & Err.Description, vbExclamation, "CarFreak"
+    MsgBox "Bakim gecmisi gosterilemedi: " & Err.Description, vbExclamation, "Bakim Takip"
 End Sub
